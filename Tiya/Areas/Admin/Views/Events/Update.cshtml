@@ -1,0 +1,27 @@
+﻿@model Tiya.ViewModels.EventCreateVM
+
+<h3>Update Event</h3>
+<hr />
+<form asp-action="Update" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label>Current Image:</label><br />
+        <img src="~/images/events/@ViewBag.CurrentImage" width="150" class="img-thumbnail" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ImageFile" class="form-label">Replace Image (optional)</label>
+        <input asp-for="ImageFile" type="file" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Title"></label>
+        <input asp-for="Title" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Category</label>
+        <select asp-for="CategoryId" asp-items="Model.Categories" class="form-control"></select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Update</button>
+</form>
